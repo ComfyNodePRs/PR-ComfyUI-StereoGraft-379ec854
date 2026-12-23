@@ -1,0 +1,15 @@
+[project]
+name = "StereoGraft"
+description = "Training-Free Text-To-Stereo Video Generation Via Stereo Branching"
+version = "1.0.0"
+license = {file = "LICENSE"}
+
+[project.urls]
+Repository = "https://github.com/smthemex/ComfyUI-StereoGraft"
+#  Used by Comfy Registry https://registry.comfy.org
+
+[tool.comfy]
+PublisherId = "smthemex"
+DisplayName = "ComfyUI-StereoGraft"
+Icon = ""
+includes = []

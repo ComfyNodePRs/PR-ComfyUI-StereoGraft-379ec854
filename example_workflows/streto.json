@@ -1,0 +1,1050 @@
+{
+  "id": "db53ac8e-e30b-4cd0-b59e-e7a1a1fe549b",
+  "revision": 0,
+  "last_node_id": 25,
+  "last_link_id": 41,
+  "nodes": [
+    {
+      "id": 3,
+      "type": "StereoGraftDepthLoader",
+      "pos": [
+        -563.5773066975089,
+        -143.38410348725643
+      ],
+      "size": [
+        305,
+        61.99996723706815
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "StereoGraftDepthLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "depth_model",
+          "type": "STEREOGRAFT_DEPTH",
+          "links": [
+            40
+          ]
+        }
+      ],
+      "widgets_values": [
+        "depth_anything_3_large_comfy.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "depth_anything_3_large_comfy.safetensors"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -1418.035084349001,
+        439.4210283448724
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      }
+    },
+    {
+      "id": 5,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        -1016.4883665310099,
+        682.4357965667599
+      ],
+      "size": [
+        140,
+        26
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "VAELoader",
+      "pos": [
+        -1137.8919520743266,
+        -263.63891101060426
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "widgets_values": [
+        "ltx-2.5-video-vae-conv-bf16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "ltx-2.5-video-vae-conv-bf16.safetensors"
+      }
+    },
+    {
+      "id": 7,
+      "type": "UNETLoader",
+      "pos": [
+        -870.3372807387173,
+        -516.8153160226774
+      ],
+      "size": [
+        441.33010230950094,
+        85.99998907500843
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "showAdvanced": false,
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "widgets_values": [
+        "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 8,
+      "type": "CLIPLoader",
+      "pos": [
+        -1398.6274283767389,
+        121.3436997057773
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "widgets_values": [
+        "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "wan",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "type": "wan",
+        "device": "default"
+      }
+    },
+    {
+      "id": 10,
+      "type": "LoadVideo",
+      "pos": [
+        527.8949986241776,
+        141.08842042757044
+      ],
+      "size": [
+        310.5015625,
+        350.62009388242893
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "widgets_values": [
+        "11月4日(2)-1.mp4",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "11月4日(2)-1.mp4",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 11,
+      "type": "GetVideoComponents",
+      "pos": [
+        -433.5773066975089,
+        -6.668497219545941
+      ],
+      "size": [
+        140,
+        106
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            27
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            13,
+            23
+          ]
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            15,
+            24
+          ]
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": null
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "CreateVideo",
+      "pos": [
+        204.77601703720387,
+        51.34369970577731
+      ],
+      "size": [
+        210,
+        183.99995931082054
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 38
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 15
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "widgets_values": [
+        30,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 30,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 13,
+      "type": "SaveVideo",
+      "pos": [
+        527.8949986241776,
+        -175.37629098725643
+      ],
+      "size": [
+        538.9643770315477,
+        106
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "video/ComfyUI",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/ComfyUI",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 15,
+      "type": "CreateVideo",
+      "pos": [
+        204.77601703720387,
+        -196.4451816800016
+      ],
+      "size": [
+        210,
+        189.16050541802326
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 37
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 24
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "widgets_values": [
+        30,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 30,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 16,
+      "type": "SaveVideo",
+      "pos": [
+        527.8949986241776,
+        -415.78326375633634
+      ],
+      "size": [
+        538.9643770315478,
+        106
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {},
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "video/ComfyUI",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/ComfyUI",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 18,
+      "type": "ResizeImageMaskNode",
+      "pos": [
+        -730.8138627477359,
+        -36.66849721954594
+      ],
+      "size": [
+        210,
+        154
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ResizeImageMaskNode"
+      },
+      "inputs": [
+        {
+          "name": "input",
+          "type": "IMAGE,MASK",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resized",
+          "type": "IMAGE",
+          "links": [
+            32
+          ]
+        }
+      ],
+      "widgets_values": [
+        "scale dimensions",
+        1280,
+        704,
+        "center",
+        "lanczos"
+      ],
+      "widgets_values_named": {
+        "resize_type": "scale dimensions",
+        "resize_type.width": 1280,
+        "resize_type.height": 704,
+        "resize_type.crop": "center",
+        "scale_method": "lanczos"
+      }
+    },
+    {
+      "id": 22,
+      "type": "StereoGraftSampler",
+      "pos": [
+        -206.34075064728188,
+        -516.8153160226774
+      ],
+      "size": [
+        325.1205748036161,
+        525.9874440386062
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "StereoGraftSampler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 29
+        },
+        {
+          "name": "encoded",
+          "type": "STEREOGRAFT_ENCODED",
+          "link": 30
+        },
+        {
+          "name": "depth_model",
+          "shape": 7,
+          "type": "STEREOGRAFT_DEPTH",
+          "link": null
+        },
+        {
+          "name": "depth_maps",
+          "shape": 7,
+          "type": "STEREOGRAFT_DEPTHMAPS",
+          "link": 41
+        },
+        {
+          "name": "positive",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "negative",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "left_latent",
+          "type": "LATENT",
+          "links": [
+            34
+          ]
+        },
+        {
+          "name": "right_latent",
+          "type": "LATENT",
+          "links": [
+            35
+          ]
+        }
+      ],
+      "widgets_values": [
+        8,
+        5,
+        42,
+        "fixed",
+        32,
+        1,
+        3,
+        2,
+        24,
+        7,
+        1,
+        "28",
+        3,
+        0.7
+      ],
+      "widgets_values_named": {
+        "steps": 8,
+        "cfg": 5,
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "max_disparity": 32,
+        "padding": 1,
+        "shift": 3,
+        "invert_iters": 2,
+        "fps": 24,
+        "audio_cfg": 7,
+        "stg_scale": 1,
+        "stg_blocks": "28",
+        "modality_scale": 3,
+        "rescale": 0.7
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 23,
+      "type": "StereoGraftEncode",
+      "pos": [
+        -823.4854106359178,
+        -356.0997097549669
+      ],
+      "size": [
+        310.5015625,
+        126
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "StereoGraftEncode"
+      },
+      "inputs": [
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 31
+        },
+        {
+          "name": "frames",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "encoded",
+          "type": "STEREOGRAFT_ENCODED",
+          "links": [
+            30,
+            36,
+            39
+          ]
+        }
+      ],
+      "widgets_values": [
+        1280,
+        704,
+        201
+      ],
+      "widgets_values_named": {
+        "width": 1280,
+        "height": 704,
+        "num_frames": 201
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 24,
+      "type": "StereoGraftDecode",
+      "pos": [
+        171.01638020656122,
+        -403.560597555448
+      ],
+      "size": [
+        269,
+        148.4870399076907
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "StereoGraftDecode"
+      },
+      "inputs": [
+        {
+          "name": "encoded",
+          "type": "STEREOGRAFT_ENCODED",
+          "link": 36
+        },
+        {
+          "name": "left_latent",
+          "type": "LATENT",
+          "link": 34
+        },
+        {
+          "name": "right_latent",
+          "type": "LATENT",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "left",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "right",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "sbs",
+          "type": "IMAGE",
+          "links": [
+            37
+          ]
+        },
+        {
+          "name": "anaglyph",
+          "type": "IMAGE",
+          "links": [
+            38
+          ]
+        }
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 25,
+      "type": "StereoGraftDepthMaps",
+      "pos": [
+        -468.57730669750896,
+        -314.0997097549669
+      ],
+      "size": [
+        209.8140625,
+        46
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "StereoGraftDepthMaps"
+      },
+      "inputs": [
+        {
+          "name": "encoded",
+          "type": "STEREOGRAFT_ENCODED",
+          "link": 39
+        },
+        {
+          "name": "depth_model",
+          "shape": 7,
+          "type": "STEREOGRAFT_DEPTH",
+          "link": 40
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth_maps",
+          "type": "STEREOGRAFT_DEPTHMAPS",
+          "links": [
+            41
+          ]
+        }
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    }
+  ],
+  "links": [
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      8,
+      8,
+      0,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      10,
+      10,
+      0,
+      11,
+      0,
+      "VIDEO"
+    ],
+    [
+      13,
+      11,
+      1,
+      12,
+      2,
+      "AUDIO"
+    ],
+    [
+      15,
+      11,
+      2,
+      12,
+      1,
+      "FLOAT"
+    ],
+    [
+      23,
+      11,
+      1,
+      15,
+      2,
+      "AUDIO"
+    ],
+    [
+      24,
+      11,
+      2,
+      15,
+      1,
+      "FLOAT"
+    ],
+    [
+      27,
+      11,
+      0,
+      18,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      12,
+      0,
+      13,
+      0,
+      "VIDEO"
+    ],
+    [
+      25,
+      15,
+      0,
+      16,
+      0,
+      "VIDEO"
+    ],
+    [
+      29,
+      7,
+      0,
+      22,
+      0,
+      "MODEL"
+    ],
+    [
+      30,
+      23,
+      0,
+      22,
+      1,
+      "STEREOGRAFT_ENCODED"
+    ],
+    [
+      31,
+      6,
+      0,
+      23,
+      0,
+      "VAE"
+    ],
+    [
+      32,
+      18,
+      0,
+      23,
+      1,
+      "IMAGE"
+    ],
+    [
+      34,
+      22,
+      0,
+      24,
+      1,
+      "LATENT"
+    ],
+    [
+      35,
+      22,
+      1,
+      24,
+      2,
+      "LATENT"
+    ],
+    [
+      36,
+      23,
+      0,
+      24,
+      0,
+      "STEREOGRAFT_ENCODED"
+    ],
+    [
+      37,
+      24,
+      2,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      38,
+      24,
+      3,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      39,
+      23,
+      0,
+      25,
+      0,
+      "STEREOGRAFT_ENCODED"
+    ],
+    [
+      40,
+      3,
+      0,
+      25,
+      1,
+      "STEREOGRAFT_DEPTH"
+    ],
+    [
+      41,
+      25,
+      0,
+      22,
+      3,
+      "STEREOGRAFT_DEPTHMAPS"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Group",
+      "bounding": [
+        -1288.035084349001,
+        -585.6247613790119,
+        2411.8014069790825,
+        1077.3332756890113
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7046470588235352,
+      "offset": [
+        1461.2710938492905,
+        782.6936607245832
+      ]
+    },
+    "frontendVersion": "1.62.3"
+  },
+  "version": 0.4
+}
